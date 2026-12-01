@@ -68,6 +68,7 @@ export function Hero() {
           size="lg"
           className="flex items-center gap-2 group"
           asChild
+          magnetic
         >
           <Link href="#projects">
             View Projects <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -151,7 +151,7 @@ export function HeroCanvas() {
       <Canvas
         shadows
         camera={{ position: [0, 0, 6], fov: 45 }}
-        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
+        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" }}
         className="absolute inset-0"
       >
         <ambientLight intensity={0.35} />

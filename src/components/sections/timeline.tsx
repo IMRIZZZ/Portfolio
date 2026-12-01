@@ -13,21 +13,36 @@ export function Timeline() {
       id="timeline"
       className="relative py-24 overflow-hidden"
     >
+      {/* Decorative glows */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent-500/10 rounded-full blur-[120px] -z-10" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] -z-10" />
+
       <div className="max-w-4xl mx-auto px-4">
         <div className="flex flex-col lg:flex-row justify-between items-end mb-16 gap-4">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl font-bold text-slate-900 dark:text-white mb-2"
+            >
               Experience &amp; Education
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm">
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-slate-600 dark:text-slate-400 text-sm"
+            >
               A chronological journey of building and learning.
-            </p>
+            </motion.p>
           </div>
         </div>
 
         {/* Vertical timeline */}
         <div className="relative max-w-3xl mx-auto">
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/20 dark:bg-white/10 transform -translate-x-1/2" />
+          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-white/20 dark:bg-white/10 transform -translate-x-1/2" />
 
           {/* Experience */}
           {experience.map((job, i) => (
@@ -37,14 +52,13 @@ export function Timeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`relative mb-20 ${
-                i % 2 === 0 ? "pl-[calc(50%+16px)] pr-0" : "pr-[calc(50%+16px)] pl-0"
-              }`}
+              className="relative mb-16"
             >
-              {/* Timeline dot */}
-              <div className="absolute left-1/2 top-3 -translate-x-1/2 w-5 h-5 rounded-full border-4 border-accent-500 bg-accent-500 shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
+              {/* Timeline dot - centered on mobile, left on desktop */}
+              <div className="absolute left-1/2 top-3 -translate-x-1/2 md:hidden w-4 h-4 rounded-full border-4 border-accent-500 bg-accent-500 shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
+              <div className="hidden md:block absolute left-1/2 top-3 -translate-x-1/2 w-5 h-5 rounded-full border-4 border-accent-500 bg-accent-500 shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
 
-              <Card className="p-6 max-w-md">
+              <Card className="p-6 max-w-md md:pl-[calc(50%+24px)] md:pr-0 md:relative">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
                   <div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -82,14 +96,13 @@ export function Timeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-              className={`relative mb-20 ${
-                i % 2 === 0 ? "pl-[calc(50%+16px)] pr-0" : "pr-[calc(50%+16px)] pl-0"
-              }`}
+              className="relative mb-16"
             >
               {/* Timeline dot */}
-              <div className="absolute left-1/2 top-3 -translate-x-1/2 w-5 h-5 rounded-full border-4 border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-md" />
+              <div className="absolute left-1/2 top-3 -translate-x-1/2 md:hidden w-4 h-4 rounded-full border-4 border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-md" />
+              <div className="hidden md:block absolute left-1/2 top-3 -translate-x-1/2 w-5 h-5 rounded-full border-4 border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-md" />
 
-              <Card className="p-6 max-w-md">
+              <Card className="p-6 max-w-md md:pl-[calc(50%+24px)] md:pr-0 md:relative">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
                   <div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">

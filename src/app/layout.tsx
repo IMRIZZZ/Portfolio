@@ -50,11 +50,16 @@ export default function RootLayout({
           <script
             id="theme-init"
             dangerouslySetInnerHTML={{
-              __html: `(function(){var t=localStorage.getItem('theme');if(!t){t='dark';localStorage.setItem('theme',t);}document.documentElement.classList.add(t);})()`,
+              __html: `(function(){var t=localStorage.getItem('theme');if(!t){t='dark';localStorage.setItem('theme',t);}document.documentElement.classList.add(t);var p=document.getElementById('scroll-progress');if(p){window.addEventListener('scroll',function(){var s=document.documentElement;var h=s.scrollHeight-s.clientHeight;var r=(s.scrollTop/h)*100;p.style.transform='scaleX('+r/100+')';}, {passive:true});}})()`,
             }}
           />
         </head>
         <body className={`${inter.variable} font-sans antialiased min-h-screen`}>
+          {/* Scroll progress indicator */}
+          <div
+            id="scroll-progress"
+            className="fixed top-0 left-0 h-1 bg-accent-500 z-[60] transform scale-x-0 origin-left transition-transform duration-100 ease-out dark:bg-accent-400"
+          />
           <Nav />
           {children}
         </body>

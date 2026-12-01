@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps
@@ -8,6 +8,7 @@ export interface ButtonProps
   variant?: "default" | "outline" | "ghost" | "accent";
   size?: "default" | "sm" | "lg" | "icon";
   asChild?: boolean;
+  magnetic?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -17,11 +18,45 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant = "default",
       size = "default",
       asChild = false,
+      magnetic = false,
       children,
       ...props
     },
     ref
   ) {
+    const [x, setX] = useState(0);
+    const [y, setY] = useState(0);
+    const btnRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+      const el = btnRef.current;
+      if (!el || !magnetic) return;
+
+      const handleMove = (e: MouseEvent) => {
+        const rect = el.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const moveX = ((e.clientX - centerX) / rect.width) * 40;
+        const moveY = ((e.clientY - centerY) / rect.height) * 40;
+        setX(moveX);
+        setY(moveY);
+      };
+
+      const handleLeave = () => {
+        setX(0);
+        setY(0);
+      };
+
+      el.addEventListener("mousemove", handleMove);
+      el.addEventListener("mouseleave", handleLeave);
+      return () => {
+        el.removeEventListener("mousemove", handleMove);
+        el.removeEventListener("mouseleave", handleLeave);
+      };
+    }, [magnetic]);
+
+    const Comp = asChild ? React.Fragment : "button";
+
     const buttonClasses = cn(
       "inline-flex items-center justify-center rounded-xl font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none",
       {
@@ -39,16 +74,27 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       className
     );
 
+    const style = magnetic
+      ? { transform: `translate(${x}px, ${y}px)` }
+      : undefined;
+
     if (asChild) {
       const child = React.Children.only(children) as React.ReactElement<any>;
       return React.cloneElement(child, {
         className: cn(buttonClasses, child.props.className as string | undefined),
+        style: magnetic ? { ...child.props.style, ...style } : child.props.style,
         ...props,
       });
     }
 
     return (
-      <button ref={ref} className={buttonClasses} type="button" {...props}>
+      <button
+        ref={magnetic ? btnRef : ref}
+        className={buttonClasses}
+        style={style}
+        type="button"
+        {...props}
+      >
         {children}
       </button>
     );
