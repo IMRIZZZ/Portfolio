@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="267" viewBox="0 0 400 267">
+  <defs>
+    <linearGradient id="g11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="267" fill="#0f0f12" rx="16"/>
+  <path d="M 100 100 Q 200 140 300 100" stroke="#10b981" stroke-width="3" fill="none"/>
+  <circle cx="200" cy="150" r="30" fill="#10b981" opacity="0.2"/>
+  <rect x="90" y="190" width="220" height="24" rx="4" fill="#1e293b"/>
+  <text x="200" y="225" font-family="Inter, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">BODYDATA WELLNESS APP</text>
+</svg>

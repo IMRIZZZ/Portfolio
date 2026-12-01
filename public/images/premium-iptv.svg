@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="267" viewBox="0 0 400 267">
+  <defs>
+    <linearGradient id="g10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="267" fill="#0f0f12" rx="16"/>
+  <rect x="60" y="70" width="280" height="127" rx="8" fill="#1e293b"/>
+  <path d="M 100 110 Q 200 70 300 110" stroke="#10b981" stroke-width="3" fill="none"/>
+  <rect x="90" y="150" width="220" height="30" rx="4" fill="#1e293b"/>
+  <text x="200" y="215" font-family="Inter, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">PREMIUM IPTV STREAMING</text>
+</svg>

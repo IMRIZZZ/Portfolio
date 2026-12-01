@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="267" viewBox="0 0 400 267">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="267" fill="#0f0f12" rx="16"/>
+  <rect x="50" y="50" width="300" height="167" rx="12" fill="#1e293b"/>
+  <path d="M 100 90 L 150 130 L 200 90 L 250 140 L 300 90" stroke="#10b981" stroke-width="4" fill="none"/>
+  <circle cx="100" cy="200" r="14" fill="#10b981"/>
+  <circle cx="200" cy="200" r="14" fill="#10b981"/>
+  <circle cx="300" cy="200" r="14" fill="#10b981"/>
+  <text x="200" y="230" font-family="Inter, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">MOBILE DEVELOPMENT</text>
+</svg>

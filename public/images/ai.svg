@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="267" viewBox="0 0 400 267">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="267" fill="#0f0f12" rx="16"/>
+  <circle cx="200" cy="120" r="50" fill="none" stroke="#a855f7" stroke-width="3" opacity="0.4"/>
+  <circle cx="200" cy="120" r="30" fill="#a855f7" opacity="0.2"/>
+  <path d="M 160 160 Q 200 200 240 160" stroke="#a855f7" stroke-width="3" fill="none"/>
+  <circle cx="180" cy="175" r="6" fill="#a855f7"/>
+  <circle cx="200" cy="175" r="6" fill="#a855f7"/>
+  <circle cx="220" cy="175" r="6" fill="#a855f7"/>
+  <text x="200" y="235" font-family="Inter, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">ARTIFICIAL INTELLIGENCE</text>
+</svg>
