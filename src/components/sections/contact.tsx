@@ -2,9 +2,8 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Phone, Copy, CheckCircle2, Send } from "lucide-react";
+import { Mail, Github, Linkedin, Phone, Copy, CheckCircle2, Send, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +12,17 @@ const { personal, socials } = portfolioData;
 export function Contact() {
   const [copied, setCopied] = useState(false);
 
+  const [message, setMessage] = useState("");
+  const [channel, setChannel] = useState<"email" | "whatsapp">("email");
+  const sendMessage = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const text = message.trim();
+    if (!text) return;
+    const url = channel === "email"
+      ? `mailto:${personal.email}?subject=${encodeURIComponent("Portfolio inquiry")}&body=${encodeURIComponent(text)}`
+      : `https://wa.me/${personal.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+    window.open(url, channel === "email" ? "_self" : "_blank", "noopener,noreferrer");
+  };
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personal.email);
     setCopied(true);
@@ -148,41 +158,24 @@ export function Contact() {
             <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6">
               Send a Message
             </h3>
-            <form
-              action={`mailto:${personal.email}?subject=Portfolio%20Inquiry&body=Hi%20Rizwan%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect.%0A%0AName:%20%0AEmail:%20%0AMessage:%20`}
-              method="post"
-              encType="text/plain"
-              className="space-y-4"
-            >
+            <form onSubmit={sendMessage} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">
-                  Your email
-                </label>
-                <input
-                  type="email"
-                  required
-                  className="w-full rounded-lg border border-white/20 dark:border-white/10 bg-white/50 dark:bg-white/5 px-4 py-2.5 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-500 focus:border-accent-500 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
-                  placeholder="you@example.com"
-                />
+                <label htmlFor="contact-message" className="mb-1 block text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Your message</label>
+                <textarea id="contact-message" required value={message} onChange={(e) => setMessage(e.target.value)} rows={6} className="w-full resize-y rounded-lg border border-slate-200 bg-white/70 px-4 py-3 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-accent-500 focus:ring-2 focus:ring-accent-500 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-500" placeholder="Tell me about your project or idea..." />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">
-                  Message
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  className="w-full rounded-lg border border-white/20 dark:border-white/10 bg-white/50 dark:bg-white/5 px-4 py-2.5 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-500 focus:border-accent-500 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
-                  placeholder="Tell me about your project..."
-                />
+                <label htmlFor="contact-channel" className="mb-1 block text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Send this message via</label>
+                <select id="contact-channel" value={channel} onChange={(e) => setChannel(e.target.value as "email" | "whatsapp")} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500 dark:border-white/10 dark:bg-obsidian-900 dark:text-white">
+                  <option value="email">Email</option>
+                  <option value="whatsapp">WhatsApp</option>
+                </select>
               </div>
-              <Button type="submit" variant="accent" className="w-full flex items-center justify-center">
-                <Send className="w-4 h-4 mr-2" /> Send Email
+              <Button type="submit" variant="accent" className="flex w-full items-center justify-center">
+                {channel === "email" ? <Mail className="mr-2 h-4 w-4" /> : <MessageCircle className="mr-2 h-4 w-4" />}
+                Continue with {channel === "email" ? "Email" : "WhatsApp"}
               </Button>
             </form>
-            <p className="mt-4 text-xs text-slate-500 dark:text-slate-500">
-              Opens your default email client
-            </p>
+            <p className="mt-4 text-xs text-slate-500 dark:text-slate-500">Your chosen app opens with the message filled in so you can review and send it.</p>
           </motion.div>
         </div>
       </div>

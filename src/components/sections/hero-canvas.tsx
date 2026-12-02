@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
@@ -57,11 +57,11 @@ function FloatingCore() {
 /* ------------------------------------------------------------------ */
 function ParticleNetwork() {
   const particlesRef = useRef<THREE.Points>(null);
-  const [mouse, setMouse] = useState(new THREE.Vector2(0, 0));
+  const mouse = useRef(new THREE.Vector2(0, 0));
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
-      setMouse(new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1));
+      mouse.current.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
     };
     window.addEventListener("mousemove", onMove);
     return () => window.removeEventListener("mousemove", onMove);
@@ -75,8 +75,8 @@ function ParticleNetwork() {
 
     const positions = points.geometry.attributes.position.array as Float32Array;
     const time = state.clock.elapsedTime;
-    const mx = mouse.x;
-    const my = mouse.y;
+    const mx = mouse.current.x;
+    const my = mouse.current.y;
 
     for (let i = 0; i < positions.length; i += 3) {
       positions[i] += Math.sin(time + i * 0.7) * 0.005;
@@ -89,20 +89,23 @@ function ParticleNetwork() {
     points.geometry.attributes.position.needsUpdate = true;
   });
 
-  const count = 140;
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-  const c1 = new THREE.Color(0x8b5cf6);
-  const c2 = new THREE.Color(0xa78bfa);
-  for (let i = 0; i < count; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 14;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 7;
-    const c = c1.clone().lerp(c2, Math.random());
-    colors[i * 3] = c.r;
-    colors[i * 3 + 1] = c.g;
-    colors[i * 3 + 2] = c.b;
-  }
+  const { positions, colors } = useMemo(() => {
+    const count = 100;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const c1 = new THREE.Color(0x8b5cf6);
+    const c2 = new THREE.Color(0xa78bfa);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 14;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 7;
+      const c = c1.clone().lerp(c2, Math.random());
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+    return { positions, colors };
+  }, []);
 
   return (
     <points ref={particlesRef}>
@@ -149,9 +152,9 @@ export function HeroCanvas() {
     >
       <div className="absolute inset-0 -z-10 bg-gradient-to-tr from-accent-500/10 via-transparent to-transparent blur-3xl" />
       <Canvas
-        shadows
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 6], fov: 45 }}
-        gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
         className="absolute inset-0"
       >
         <ambientLight intensity={0.35} />

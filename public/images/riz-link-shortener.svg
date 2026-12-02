@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="267" viewBox="0 0 400 267">
-  <defs>
-    <linearGradient id="g8" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#2563eb"/>
-    </linearGradient>
-  </defs>
-  <rect width="400" height="267" fill="#0f0f12" rx="16"/>
-  <rect x="80" y="70" width="240" height="127" rx="8" fill="#1e293b"/>
-  <path d="M 100 110 L 180 110 L 180 150 L 100 150 Z" fill="#3b82f6" opacity="0.3"/>
-  <path d="M 220 110 L 300 110 L 300 150 L 220 150 Z" fill="#3b82f6" opacity="0.2"/>
-  <text x="200" y="220" font-family="Inter, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">RIZ LINK SHORTENER</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#312e81"/><stop offset="1" stop-color="#080d19"/></linearGradient><radialGradient id="glow"><stop stop-color="#a78bfa" stop-opacity=".38"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="675" fill="url(#bg)"/><circle cx="890" cy="300" r="390" fill="url(#glow)"/><rect x="55" y="50" width="1090" height="575" rx="32" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"/><rect x="97" y="105" width="52" height="7" rx="4" fill="#a78bfa"/><text x="96" y="300" font-family="Inter,Arial,sans-serif" font-size="57" font-weight="700" fill="#fff">Riz Link Shortener</text><text x="100" y="350" font-family="monospace" font-size="17" letter-spacing="4" fill="#a78bfa">FAST, SECURE LINKS</text><text x="100" y="566" font-family="monospace" font-size="14" letter-spacing="4" fill="#cbd5e1" fill-opacity=".72">RIZWAN QURESHI   /   PRODUCT</text><rect x="645" y="125" width="390" height="300" rx="28" fill="#111827" stroke="#a78bfa" stroke-opacity=".55" stroke-width="3"/><rect x="690" y="170" width="300" height="62" rx="13" fill="#0b1220" stroke="#475569"/><path d="M722 201h185" stroke="#a78bfa" stroke-width="8" stroke-linecap="round"/><circle cx="954" cy="201" r="13" fill="#34d399"/><rect x="690" y="260" width="300" height="112" rx="14" fill="#1e1b4b"/><path d="M720 295h210M720 323h164M720 350h190" stroke="#818cf8" stroke-width="7" stroke-linecap="round"/></svg>

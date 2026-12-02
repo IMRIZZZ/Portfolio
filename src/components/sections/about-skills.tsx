@@ -21,12 +21,12 @@ const categoryIcons: Record<string, React.ElementType> = {
 };
 
 const categoryImageMap: Record<string, string> = {
-  "Programming Languages": "default",
-  "Frontend & Web": "web",
-  "Mobile App Development": "mobile",
-  "Backend & Databases": "security",
-  "Architecture & Security": "security",
-  "Tools & Methodologies": "default",
+  "Programming Languages": "tech-programming",
+  "Frontend & Web": "tech-frontend",
+  "Mobile App Development": "tech-mobile",
+  "Backend & Databases": "tech-backend",
+  "Architecture & Security": "tech-security",
+  "Tools & Methodologies": "tech-tools",
 };
 
 export function AboutSkills() {
@@ -105,7 +105,7 @@ export function AboutSkills() {
 
           {/* Skills column */}
           <div className="lg:col-span-8 order-1 lg:order-2">
-            <div className="flex flex-col lg:flex-row justify-between items-end mb-10 gap-4">
+            <div className="flex w-full flex-col items-center justify-between gap-4 text-center mb-10 lg:w-auto lg:flex-row lg:items-end lg:text-left">
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +125,7 @@ export function AboutSkills() {
                 Categorized skills I work with
               </motion.p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {skills.categories.map((cat, i) => {
                 const Icon = categoryIcons[cat.name] || Code;
                 const imgName = categoryImageMap[cat.name] || "default";
@@ -140,12 +140,12 @@ export function AboutSkills() {
                   >
                     <Card
                       className={cn(
-                        "p-5 group cursor-default",
+                        "group cursor-default p-3 min-[380px]:aspect-square min-[380px]:overflow-hidden sm:p-5 sm:aspect-auto sm:overflow-visible",
                         "hover:border-accent-500/60 dark:hover:border-accent-500/40 transition-all duration-300"
                       )}
                     >
                       {/* Category image */}
-                      <div className="h-24 rounded-xl mb-4 overflow-hidden relative border border-white/20 dark:border-white/10 group-hover:scale-105 transition-transform duration-500">
+                      <div className="relative mb-2 aspect-square h-14 w-14 overflow-hidden rounded-lg border border-white/20 dark:border-white/10 group-hover:scale-105 transition-transform duration-500 sm:mb-4 sm:h-24 sm:w-full sm:aspect-auto sm:rounded-xl">
                         <ImageWithFallback
                           name={imgName}
                           label={cat.name}
@@ -154,17 +154,17 @@ export function AboutSkills() {
                         />
                       </div>
 
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-xl bg-accent-500/20 dark:bg-accent-500/10 flex items-center justify-center text-accent-400 group-hover:scale-110 transition-transform duration-300">
-                          <Icon size={20} strokeWidth={1.5} />
+                      <div className="flex items-center gap-2 mb-2 sm:gap-3 sm:mb-3">
+                        <div className="w-7 h-7 shrink-0 rounded-lg bg-accent-500/20 dark:bg-accent-500/10 flex items-center justify-center text-accent-400 group-hover:scale-110 transition-transform duration-300 sm:w-10 sm:h-10 sm:rounded-xl">
+                          <Icon size={16} strokeWidth={1.5} className="sm:h-5 sm:w-5" />
                         </div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-accent-400 transition-colors">
+                        <h3 className="text-xs font-bold leading-tight text-slate-900 dark:text-white group-hover:text-accent-400 transition-colors sm:text-lg">
                           {cat.name}
                         </h3>
                       </div>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1 sm:gap-2">
                         {cat.skills.map((skill) => (
-                          <Badge key={skill}>{skill}</Badge>
+                          <Badge key={skill} className="px-1.5 py-0.5 text-[10px] leading-tight sm:px-2.5 sm:text-xs">{skill}</Badge>
                         ))}
                       </div>
                     </Card>

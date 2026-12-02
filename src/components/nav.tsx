@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Mail, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
@@ -17,12 +17,15 @@ const sections = [
   { id: "contact", label: "Contact" },
 ];
 
-const EMAIL = "rizwankhanmarch.com@gmail.com";
+import { portfolioData } from "@/data/portfolio";
+const { personal } = portfolioData;
+const whatsapp = `https://wa.me/${personal.phone.replace(/\D/g, "")}`;
 
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hireOpen, setHireOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -36,6 +39,7 @@ export function Nav() {
   };
 
   return (
+    <>
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-white/60 dark:bg-obsidian-950/80 backdrop-blur-md",
@@ -68,9 +72,7 @@ export function Nav() {
             </Link>
           ))}
           <ThemeToggle />
-          <Button variant="accent" size="sm" asChild>
-            <Link href={`mailto:${EMAIL}`}>Hire Me</Link>
-          </Button>
+          <Button variant="accent" size="sm" onClick={() => setHireOpen(true)}>Hire Me</Button>
         </div>
 
         <button
@@ -106,13 +108,21 @@ export function Nav() {
                   {s.label}
                 </Link>
               ))}
-              <Button variant="accent" className="w-full mt-2" asChild>
-                <Link href={`mailto:${EMAIL}`}>Hire Me</Link>
-              </Button>
+              <Button variant="accent" className="w-full mt-2" onClick={() => { setOpen(false); setHireOpen(true); }}>Hire Me</Button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </nav>
+      <AnimatePresence>
+        {hireOpen && <motion.div className="fixed inset-0 z-[70] flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-black/60 px-4 py-[max(1rem,env(safe-area-inset-top))] backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => { if (e.target === e.currentTarget) setHireOpen(false); }}>
+          <motion.div role="dialog" aria-modal="true" aria-labelledby="hire-title" className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-white/10 dark:bg-obsidian-950 sm:p-6" initial={{ y: 16, scale: .97 }} animate={{ y: 0, scale: 1 }} exit={{ y: 12, opacity: 0 }}>
+            <div className="mb-5 flex items-center justify-between"><h2 id="hire-title" className="text-xl font-bold text-slate-900 dark:text-white">Let’s connect</h2><button onClick={() => setHireOpen(false)} aria-label="Close contact options" className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10"><X className="h-5 w-5" /></button></div>
+            <p className="mb-5 text-sm text-slate-600 dark:text-slate-400">Choose how you’d like to contact Rizwan.</p>
+            <div className="space-y-3"><a onClick={() => setHireOpen(false)} href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-slate-200 p-4 font-medium text-slate-900 hover:border-accent-500 dark:border-white/10 dark:text-white"><MessageCircle className="h-5 w-5 text-green-500"/> WhatsApp</a><a onClick={() => setHireOpen(false)} href={`mailto:${personal.email}`} className="flex items-center gap-3 rounded-xl border border-slate-200 p-4 font-medium text-slate-900 hover:border-accent-500 dark:border-white/10 dark:text-white"><Mail className="h-5 w-5 text-accent-500"/> Email</a><a onClick={() => setHireOpen(false)} href={`tel:${personal.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 rounded-xl border border-slate-200 p-4 font-medium text-slate-900 hover:border-accent-500 dark:border-white/10 dark:text-white"><Phone className="h-5 w-5 text-accent-500"/> Call {personal.phone}</a></div>
+          </motion.div>
+        </motion.div>}
+      </AnimatePresence>
+    </>
   );
 }

@@ -24,8 +24,7 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
 
   return (
-    <section id="hero" className="relative min-h-[70vh] flex flex-col items-center justify-center overflow-hidden pt-16 pb-24">
-      <motion.div style={{ y, opacity }}>{personal.name}</motion.div>
+    <section id="hero" className="relative min-h-[70vh] flex flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-16">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -41,7 +40,7 @@ export function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1, duration: 0.8 }}
         style={{ y, opacity }}
-        className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-4 leading-tight"
+        className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight"
       >
         Hi, I&apos;m <span className="text-accent-500">{personal.name}</span>
       </motion.h1>
@@ -51,7 +50,7 @@ export function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.8 }}
         style={{ y, opacity }}
-        className="text-xl md:text-2xl font-semibold text-slate-300 dark:text-slate-300 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+        className="text-xl md:text-2xl font-semibold text-slate-600 dark:text-slate-300 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
       >
         {personal.headline} — building scalable, AI-assisted full-stack web &amp;
         mobile products.

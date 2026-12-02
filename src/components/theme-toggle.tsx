@@ -21,7 +21,7 @@ export function ThemeToggle() {
         </>
       ) : (
         <>
-          <Moon className="w-5 h-5" />
+          <Moon className="w-5 h-5 text-slate-900 dark:text-white" />
           <span className="sr-only">Dark mode</span>
         </>
       )}

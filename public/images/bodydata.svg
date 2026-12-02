@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="267" viewBox="0 0 400 267">
-  <defs>
-    <linearGradient id="g11" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-  </defs>
-  <rect width="400" height="267" fill="#0f0f12" rx="16"/>
-  <path d="M 100 100 Q 200 140 300 100" stroke="#10b981" stroke-width="3" fill="none"/>
-  <circle cx="200" cy="150" r="30" fill="#10b981" opacity="0.2"/>
-  <rect x="90" y="190" width="220" height="24" rx="4" fill="#1e293b"/>
-  <text x="200" y="225" font-family="Inter, sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">BODYDATA WELLNESS APP</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#064e3b"/><stop offset="1" stop-color="#080d19"/></linearGradient><radialGradient id="glow"><stop stop-color="#6ee7b7" stop-opacity=".38"/><stop offset="1" stop-color="#6ee7b7" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="675" fill="url(#bg)"/><circle cx="890" cy="300" r="390" fill="url(#glow)"/><rect x="55" y="50" width="1090" height="575" rx="32" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"/><rect x="97" y="105" width="52" height="7" rx="4" fill="#6ee7b7"/><text x="96" y="300" font-family="Inter,Arial,sans-serif" font-size="57" font-weight="700" fill="#fff">BodyData</text><text x="100" y="350" font-family="monospace" font-size="17" letter-spacing="4" fill="#6ee7b7">WELLNESS, MADE PERSONAL</text><text x="100" y="566" font-family="monospace" font-size="14" letter-spacing="4" fill="#cbd5e1" fill-opacity=".72">RIZWAN QURESHI   /   PRODUCT</text><rect x="645" y="105" width="400" height="330" rx="26" fill="#0f172a" stroke="#6ee7b7" stroke-opacity=".45" stroke-width="3"/><text x="690" y="160" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#ecfdf5">Weekly progress</text><path d="M690 360c44-30 69-50 103-27s51-89 87-79 48-50 89-87" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round"/><path d="M690 380h310" stroke="#334155" stroke-width="3"/><circle cx="880" cy="254" r="11" fill="#a7f3d0"/><rect x="690" y="190" width="100" height="55" rx="14" fill="#064e3b"/><text x="710" y="225" font-family="Arial,sans-serif" font-size="18" fill="#a7f3d0">+12%</text></svg>

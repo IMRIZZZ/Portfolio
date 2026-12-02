@@ -41,7 +41,7 @@ export function Timeline() {
         </div>
 
         {/* Vertical timeline */}
-        <div className="relative max-w-3xl mx-auto">
+        <div className="relative mx-auto max-w-5xl">
           <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-white/20 dark:bg-white/10 transform -translate-x-1/2" />
 
           {/* Experience */}
@@ -52,31 +52,31 @@ export function Timeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative mb-16"
+              className={cn("relative mb-12 flex md:w-full", i % 2 === 0 ? "md:justify-end" : "md:justify-start")}
             >
               {/* Timeline dot - centered on mobile, left on desktop */}
               <div className="absolute left-1/2 top-3 -translate-x-1/2 md:hidden w-4 h-4 rounded-full border-4 border-accent-500 bg-accent-500 shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
               <div className="hidden md:block absolute left-1/2 top-3 -translate-x-1/2 w-5 h-5 rounded-full border-4 border-accent-500 bg-accent-500 shadow-[0_0_12px_rgba(139,92,246,0.6)]" />
 
-              <Card className="p-6 max-w-md md:pl-[calc(50%+24px)] md:pr-0 md:relative">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+              <Card className="w-full min-w-0 p-5 sm:p-6 md:w-[calc(50%-32px)]">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 mb-3">
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    <h3 className="break-words text-lg font-bold leading-snug text-slate-900 dark:text-white">
                       {job.role}
                     </h3>
                     <p className="text-accent-400 font-medium text-sm">
                       {job.company}
                     </p>
                   </div>
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-mono text-slate-500 dark:text-slate-400">
                     {job.startDate} – {job.endDate}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 dark:text-slate-500 mb-4 flex items-center gap-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 flex items-start gap-2 [overflow-wrap:anywhere]">
                   <span className="text-[14px]">📍</span>
                   {job.location} · {job.type}
                 </p>
-                <ul className="space-y-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <ul className="min-w-0 space-y-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed [overflow-wrap:anywhere]">
                   {job.description.map((bullet, bi) => (
                     <li key={bi} className="flex gap-2">
                       <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-accent-400 shrink-0" />
@@ -96,27 +96,27 @@ export function Timeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-              className="relative mb-16"
+              className={cn("relative mb-12 flex md:w-full", i % 2 === 0 ? "md:justify-start" : "md:justify-end")}
             >
               {/* Timeline dot */}
               <div className="absolute left-1/2 top-3 -translate-x-1/2 md:hidden w-4 h-4 rounded-full border-4 border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-md" />
               <div className="hidden md:block absolute left-1/2 top-3 -translate-x-1/2 w-5 h-5 rounded-full border-4 border-slate-400 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-md" />
 
-              <Card className="p-6 max-w-md md:pl-[calc(50%+24px)] md:pr-0 md:relative">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+              <Card className="w-full min-w-0 p-5 sm:p-6 md:w-[calc(50%-32px)]">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3 mb-3">
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    <h3 className="break-words text-lg font-bold leading-snug text-slate-900 dark:text-white">
                       {edu.degree}
                     </h3>
                     <p className="text-accent-400 font-medium text-sm">
                       {edu.field}
                     </p>
                   </div>
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                  <span className="shrink-0 text-xs font-mono text-slate-500 dark:text-slate-400">
                     {edu.startDate} – {edu.endDate}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 dark:text-slate-500 mb-4 flex items-center gap-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 flex items-start gap-2 [overflow-wrap:anywhere]">
                   <span className="text-[14px]">🎓</span>
                   {edu.institution} — {edu.location}
                 </p>
@@ -129,7 +129,7 @@ export function Timeline() {
                     Core coursework:
                   </li>
                   {edu.coursework.map((c, ci) => (
-                    <li key={ci} className="pl-5 text-sm text-slate-600 dark:text-slate-400">
+                    <li key={ci} className="pl-5 text-sm text-slate-600 dark:text-slate-400 [overflow-wrap:anywhere]">
                       • {c}
                     </li>
                   ))}
