@@ -125,13 +125,14 @@ export function AboutSkills() {
                 Categorized skills I work with
               </motion.p>
             </div>
-            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {skills.categories.map((cat, i) => {
                 const Icon = categoryIcons[cat.name] || Code;
                 const imgName = categoryImageMap[cat.name] || "default";
                 return (
                   <motion.div
                     key={cat.name}
+                    className="min-w-0 h-full"
                     initial={{ opacity: 0, y: 25, scale: 0.95 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     viewport={{ once: true }}
@@ -140,12 +141,12 @@ export function AboutSkills() {
                   >
                     <Card
                       className={cn(
-                        "group cursor-default p-3 min-[380px]:aspect-square min-[380px]:overflow-hidden sm:p-5 sm:aspect-auto sm:overflow-visible",
+                        "group h-full min-w-0 cursor-default p-4 sm:p-5",
                         "hover:border-accent-500/60 dark:hover:border-accent-500/40 transition-all duration-300"
                       )}
                     >
                       {/* Category image */}
-                      <div className="relative mb-2 aspect-square h-14 w-14 overflow-hidden rounded-lg border border-white/20 dark:border-white/10 group-hover:scale-105 transition-transform duration-500 sm:mb-4 sm:h-24 sm:w-full sm:aspect-auto sm:rounded-xl">
+                      <div className="relative mb-3 aspect-[3/2] w-full min-w-0 overflow-hidden rounded-xl border border-white/20 dark:border-white/10 group-hover:scale-[1.02] transition-transform duration-500 sm:mb-4">
                         <ImageWithFallback
                           name={imgName}
                           label={cat.name}
@@ -154,17 +155,17 @@ export function AboutSkills() {
                         />
                       </div>
 
-                      <div className="flex items-center gap-2 mb-2 sm:gap-3 sm:mb-3">
+                      <div className="mb-3 flex min-w-0 items-start gap-2 sm:gap-3">
                         <div className="w-7 h-7 shrink-0 rounded-lg bg-accent-500/20 dark:bg-accent-500/10 flex items-center justify-center text-accent-400 group-hover:scale-110 transition-transform duration-300 sm:w-10 sm:h-10 sm:rounded-xl">
                           <Icon size={16} strokeWidth={1.5} className="sm:h-5 sm:w-5" />
                         </div>
-                        <h3 className="text-xs font-bold leading-tight text-slate-900 dark:text-white group-hover:text-accent-400 transition-colors sm:text-lg">
+                        <h3 className="min-w-0 break-words pt-0.5 text-sm font-bold leading-snug text-slate-900 dark:text-white group-hover:text-accent-400 transition-colors sm:text-lg">
                           {cat.name}
                         </h3>
                       </div>
-                      <div className="flex flex-wrap gap-1 sm:gap-2">
+                      <div className="flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
                         {cat.skills.map((skill) => (
-                          <Badge key={skill} className="px-1.5 py-0.5 text-[10px] leading-tight sm:px-2.5 sm:text-xs">{skill}</Badge>
+                          <Badge key={skill} className="max-w-full whitespace-normal break-words px-1.5 py-1 text-left text-[10px] leading-snug sm:px-2.5 sm:text-xs">{skill}</Badge>
                         ))}
                       </div>
                     </Card>
