@@ -23,6 +23,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setTheme = (next: Theme) => {
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.add("theme-transition");
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("theme-transition");
+      }, 650);
+    }
     setThemeState(next);
     try {
       localStorage.setItem("theme", next);
